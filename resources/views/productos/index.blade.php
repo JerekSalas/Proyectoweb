@@ -24,31 +24,23 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($productos as$producto)
-                    <tr>
-                        <td>{{ $producto->id }}</td>
-                        <td>{{ $producto->codigo }}</td>
-                        <td>{{ $producto->nombre }}</td>
-                        <td>{{ $producto->categoria }}</td>
-                        <td>S/ {{ number_format($producto->precio, 2) }}</td>
-                        <td>{{ $producto->stock }}</td>
-                        <td>{{ $producto->estado }}</td>
-                        <td class="text-end">
-                            <a href="{{ route('productos.edit', $producto) }}" class="btn btn-warning btn-sm">Editar</a>
-
-                            <form action="{{ route('productos.destroy', $producto) }}" method="POST"
-                                  class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este producto?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="8" class="text-center text-muted py-4">No hay productos registrados todavía.</td>
-                    </tr>
-                @endforelse
+          @forelse ($productos as $producto)
+    <tr>
+        <td>{{ $producto->codigo }}</td>
+        <td>{{ $producto->nombre }}</td>
+        <td>{{ $producto->categoria }}</td>
+        <td>{{ number_format($producto->precio, 2) }}</td>
+        <td>{{ $producto->stock }}</td>
+        <td>{{ $producto->estado }}</td>
+        <td>
+            {{-- tus botones de editar / eliminar --}}
+        </td>
+    </tr>
+@empty
+    <tr>
+        <td colspan="7" class="text-center">No hay productos registrados.</td>
+    </tr>
+@endforelse
             </tbody>
         </table>
     </div>
